@@ -1,0 +1,22 @@
+constants:
+  _MH_BATT_ADC: '1'
+  _MH_BATT_ADC_ENABLE: '37'
+  _MH_BATT_ADC_ENABLE_VALUE: '1'
+  _MH_DISPLAY_ADDRESS: '0x3c'
+  _MH_DISPLAY_HEIGHT: '64'
+  _MH_DISPLAY_I2C_ID: '1'
+  _MH_DISPLAY_RESET: '21'
+  _MH_DISPLAY_SCL: '18'
+  _MH_DISPLAY_SDA: '17'
+  _MH_DISPLAY_VEXT: '36'
+  _MH_DISPLAY_WIDTH: '128'
+
+features:
+- bluetooth
+- display
+- launcher_ext_dir_keys
+- spi_ram
+- wifi
+
+mpy_arch: xtensawin
+source_board: MICROHYDRA_GENERIC_S3
