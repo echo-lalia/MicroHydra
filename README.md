@@ -91,6 +91,8 @@ You can install MicroHydra a few different ways.
    > In this installation, the MicroHydra files have been 'frozen' into the MicroPython firmware. This makes the built-in files load *much* faster, and makes them all use less memory.  
    *Make sure you erase the flash before installing, and put your device in download mode by holding G0 when plugging it in.*
 
+   For the Heltec WiFi LoRa 32 V4, choose `HELTEC_WIFI_LORA_32_V4.bin` when it is available in a release. This image is configured for its 16 MiB flash and onboard OLED. Its BOOT button moves forward/down on a short press and selects on a long press; LoRa radio support is not included.
+
 > **Note for developers:** *The contents of `src/` must be processed in order to output device-specific MicroHydra builds. To learn more, take a look at [this](https://github.com/echo-lalia/MicroHydra/wiki/multi-platform) page in the wiki.*
 
 -----

@@ -12,6 +12,8 @@ _LOW_THRESH = const(_MIN_VALUE + ((_MAX_VALUE - _MIN_VALUE) // 3))
 _HIGH_THRESH = const(_LOW_THRESH + ((_MAX_VALUE - _MIN_VALUE) // 3))
 
 _MH_BATT_ADC = const(10)
+_MH_BATT_ADC_ENABLE = const(None)
+_MH_BATT_ADC_ENABLE_VALUE = const(1)
 
 
 # CLASS Battery:
@@ -20,6 +22,13 @@ class Battery:
 
     def __init__(self):
         """Create the Battery object."""
+        if _MH_BATT_ADC_ENABLE is not None:
+            self.adc_enable = machine.Pin(
+                _MH_BATT_ADC_ENABLE,
+                machine.Pin.OUT,
+                value=_MH_BATT_ADC_ENABLE_VALUE,
+            )
+
         #init the ADC for the battery
         self.adc = machine.ADC(_MH_BATT_ADC)
         self.adc.atten(machine.ADC.ATTN_11DB) # needed to get appropriate range

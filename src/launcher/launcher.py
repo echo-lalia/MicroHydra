@@ -41,7 +41,6 @@ import machine
 import network
 import ntptime
 
-from font import vga2_16x32 as font
 from launcher.icons import appicons
 from lib import battlevel, display, sdcard, userinput
 from lib.display.rawbitmap import RawBitmap
@@ -56,18 +55,24 @@ _MH_DISPLAY_WIDTH = const(240)
 _MH_DISPLAY_HEIGHT = const(135)
 _MH_DISPLAY_BACKLIGHT = const(38)
 
+_SMALL_DISPLAY = _MH_DISPLAY_HEIGHT <= 64
+if _SMALL_DISPLAY:
+    font = None
+else:
+    from font import vga2_16x32 as font
+
 _DISPLAY_WIDTH_HALF = const(_MH_DISPLAY_WIDTH//2)
 
-_FONT_WIDTH = const(16)
-_FONT_HEIGHT = const(32)
+_FONT_WIDTH = const(8 if _SMALL_DISPLAY else 16)
+_FONT_HEIGHT = const(8 if _SMALL_DISPLAY else 32)
 _FONT_WIDTH_HALF = const(_FONT_WIDTH // 2)
 
 _SMALL_FONT_WIDTH = const(8)
 _SMALL_FONT_HEIGHT = const(8)
 
 
-_ICON_HEIGHT = const(32)
-_ICON_WIDTH = const(32)
+_ICON_HEIGHT = const(24 if _SMALL_DISPLAY else 32)
+_ICON_WIDTH = const(24 if _SMALL_DISPLAY else 32)
 
 _STATUSBAR_HEIGHT = const(18)
 _SCROLLBAR_HEIGHT = const(4)
@@ -84,7 +89,10 @@ _Y_PADDING = const(
     )
 
 
-_ICON_Y = const(_MH_DISPLAY_HEIGHT * 27 // 100)
+_ICON_Y = const(
+    _STATUSBAR_HEIGHT + 2 if _SMALL_DISPLAY
+    else _MH_DISPLAY_HEIGHT * 27 // 100
+)
 _APPNAME_Y = const(_ICON_Y + _ICON_HEIGHT + _Y_PADDING)
 
 

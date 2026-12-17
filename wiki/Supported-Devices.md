@@ -1,4 +1,4 @@
-Currently, MicroHydra supports 2 devices (the Cardputer and the TDeck), with the intention to add more in the future.  
+MicroHydra currently supports the Cardputer, T-Deck, and Heltec WiFi LoRa 32 V4, with the intention to add more devices in the future.
 
 <br/>
 
@@ -40,4 +40,14 @@ The Lilygo T-Deck was chosen as the second device to support because it had the 
 * The default keyboard firmware is bad, and must be updated to get all the features. This involves soldering and using a USB to TTL adapter.
 * The keyboard has fewer keys than the Cardputer, and the legend on the keyboard varies randomly between units,
   so you need to memorize certain key-combos to get full use out of it.
+
+<br/>
+
+# Heltec WiFi LoRa 32 V4
+
+MicroHydra supports the Heltec WiFi LoRa 32 V4's ESP32-S3R2, 128x64 OLED, battery monitor, and BOOT button. The board uses 16 MiB of flash and 2 MiB of PSRAM; use the device-specific firmware image rather than a generic ESP32-S3 build.
+
+The BOOT button provides single-button navigation: a short press moves forward/down, and a long press selects. The LoRa radio is not currently integrated with MicroHydra.
+
+See Heltec's [WiFi LoRa 32 V4 documentation](https://docs.heltec.org/en/node/esp32/wifi_lora_32/index.html), which includes the official pin map.
 
