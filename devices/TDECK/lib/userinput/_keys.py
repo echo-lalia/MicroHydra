@@ -212,7 +212,7 @@ class Keys:
         if "ALT" in keylist \
         and "e" in keylist:
             keylist.remove("ALT")
-            keylist.remove("q")
+            keylist.remove("e")
             keylist.append("ESC")
 
 
