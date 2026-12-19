@@ -25,7 +25,7 @@ app = _LAUNCHER
 # if this was not a power reset, we are probably launching an app:
 if machine.reset_cause() != machine.PWRON_RESET:
     args = loader.get_args()
-    if args:
+    if args and args[0]:
         # pop the import path to prevent infinite boot loop
         app = args.pop(0)
         loader.set_args(*args)
